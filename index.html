@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmbuCheck - Inventario</title>
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --secondary-blue: #1976d2;
+            --warning-yellow: #ffc107;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigazione Superiore */
+        header {
+            background: var(--primary-red);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container { padding: 15px; padding-bottom: 80px; }
+
+        /* Dashboard Iniziale */
+        #dashboard { display: block; }
+
+        .btn-scan {
+            background: var(--secondary-blue);
+            color: white;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .alert-card {
+            background: white;
+            border-left: 6px solid var(--primary-red);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+            cursor: pointer;
+        }
+
+        .card span { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+
+        /* Vista Dettaglio Vano */
+        #detail-view { display: none; }
+
+        .back-btn {
+            background: none;
+            border: 1px solid #ccc;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .item-list {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .item-row {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-info b { display: block; font-size: 1rem; }
+        .item-info small { color: #666; }
+
+        .qty-badge {
+            background: #eee;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .expired { color: var(--primary-red); font-weight: bold; }
+
+        /* Navigazione Bassa */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid #ddd;
+        }
+
+        .nav-item { font-size: 0.8rem; color: #888; text-align: center; }
+        .nav-active { color: var(--primary-red); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header id="header-title">🚑 MSB ALFA 1</header>
+
+<div class="container">
+    
+    <div id="dashboard">
+        <button class="btn-scan" onclick="alert('Accesso fotocamera...')">
+            📷 SCANSIONA QR
+        </button>
+
+        <div class="alert-card">
+            <small style="color:red; font-weight:bold;">SCADENZE CRITICHE</small>
+            <div style="margin-top:5px;">Adrenalina (2 fiale) - 30/03/26</div>
+        </div>
+
+        <h3 style="margin-top:25px;">Vani Ambulanza</h3>
+        <div class="grid">
+            <div class="card" onclick="openVano('Zaino Rosso (Trauma)')">
+                <span>🎒</span> Zaino Rosso
+            </div>
+            <div class="card" onclick="openVano('Zaino Giallo (Pedi/Ria)')">
+                <span>🧰</span> Zaino Giallo
+            </div>
+            <div class="card" onclick="openVano('Vano Laterale')">
+                <span>🚪</span> Vano Lat.
+            </div>
+            <div class="card" onclick="openVano('Bombole O2')">
+                <span>💨</span> Bombole
+            </div>
+        </div>
+    </div>
+
+    <div id="detail-view">
+        <button class="back-btn" onclick="closeVano()">⬅ Indietro</button>
+        <h2 id="vano-title">Nome Vano</h2>
+        
+        <div class="item-list">
+            <div class="item-row">
+                <div class="item-info">
+                    <b>Collari Cervicali (M)</b>
+                    <small>Lotto: 22345 • Scad: 12/2028</small>
+                </div>
+                <div class="qty-badge">4</div>
+            </div>
+            <div class="item-row">
+                <div class="item-info">
+                    <b>Fisiologica 500ml</b>
+                    <small class="expired">SCADENZA: 15/03/2026</small>
+                </div>
+                <div class="qty-badge" style="background: #ffebee; color: red;">2</div>
+            </div>
+            <div class="item-row">
+                <div class="item-info">
+                    <b>Cannule di Guedel (Set)</b>
+                    <small>Lotto: 9981 • Scad: 05/2030</small>
+                </div>
+                <div class="qty-badge">1</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <div class="nav-item nav-active">🏠<br>Home</div>
+    <div class="nav-item" onclick="alert('Funzione ricerca in arrivo!')">🔍<br>Cerca</div>
+    <div class="nav-item">⚙️<br>Setup</div>
+</div>
+
+<script>
+    function openVano(nome) {
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('detail-view').style.display = 'block';
+        document.getElementById('vano-title').innerText = nome;
+        document.getElementById('header-title').innerText = "DETTAGLIO VANO";
+    }
+
+    function closeVano() {
+        document.getElementById('dashboard').style.display = 'block';
+        document.getElementById('detail-view').style.display = 'none';
+        document.getElementById('header-title').innerText = "🚑 MSB ALFA 1";
+    }
+</script>
+
+</body>
+</html>
